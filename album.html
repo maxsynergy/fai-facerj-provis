@@ -53,12 +53,12 @@
   <main class="album-main">
     <div class="viewer">
       <div class="photo-frame">
-        <img id="album-photo" src="album/AikidoFacerj-01.png" alt="Foto 1 do álbum">
+        <img id="album-photo" src="album/AikidoFacerj-01-1440.webp" srcset="album/AikidoFacerj-01-480.webp 480w, album/AikidoFacerj-01-768.webp 768w, album/AikidoFacerj-01-1440.webp 1440w" sizes="(max-width: 768px) 92vw, 1000px" width="1920" height="1080" alt="Foto 1 do álbum">
         <button class="photo-button" id="previous" type="button" aria-label="Foto anterior">‹</button>
         <button class="photo-button" id="next" type="button" aria-label="Próxima foto">›</button>
       </div>
     </div>
-    <div class="photo-meta"><span id="photo-title">Memória FACERJ</span><span id="photo-count">1 / 16</span></div>
+    <div class="photo-meta"><span id="photo-title">Memória FACERJ</span><span id="photo-count">1 / 19</span></div>
     <div class="thumbs" id="thumbnails" aria-label="Selecionar foto"></div>
   </main>
   <script>
@@ -69,14 +69,16 @@
       const count = document.getElementById('photo-count');
       const thumbs = document.getElementById('thumbnails');
       const title = document.getElementById('photo-title');
-      const path = (number) => 'album/AikidoFacerj-' + String(number).padStart(2, '0') + '.png';
+      const stem = (number) => 'album/AikidoFacerj-' + String(number).padStart(2, '0');
+      const path = (number) => stem(number) + '-1440.webp';
+      const responsivePath = (number) => stem(number) + '-480.webp 480w, ' + stem(number) + '-768.webp 768w, ' + stem(number) + '-1440.webp 1440w';
 
       for (let number = 1; number <= totalPhotos; number += 1) {
         const button = document.createElement('button');
         button.className = 'thumb';
         button.type = 'button';
         button.setAttribute('aria-label', 'Abrir foto ' + number);
-        button.innerHTML = '<img src="' + path(number) + '" alt="Miniatura da foto ' + number + '" loading="lazy">';
+        button.innerHTML = '<img src="' + stem(number) + '-480.webp" width="480" height="270" alt="Miniatura da foto ' + number + '" loading="lazy">';
         button.addEventListener('click', () => show(number));
         thumbs.appendChild(button);
       }
@@ -84,6 +86,7 @@
       function show(number) {
         current = number;
         photo.src = path(current);
+        photo.srcset = responsivePath(current);
         photo.alt = 'Foto ' + current + ' do álbum FACERJ Aikido';
         count.textContent = current + ' / ' + totalPhotos;
         title.textContent = 'Memória FACERJ · foto ' + current;

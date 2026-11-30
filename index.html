@@ -1029,11 +1029,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
       left: 0;
       right: 0;
       bottom: 0;
-      background-image: linear-gradient(180deg, rgba(15, 42, 68, 0.88) 0%, rgba(13, 13, 13, 0.82) 100%), url('img/hero-aikido_facerj-1440.webp');
-      background-size: cover;
-      background-position: center 25%;
-      background-repeat: no-repeat;
       opacity: 0.98;
+    }
+    .hero-bg-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 42, 68, 0.88) 0%, rgba(13, 13, 13, 0.82) 100%);
+    }
+    .hero-bg-layer picture,
+    .hero-bg-layer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-bg-layer img {
+      object-fit: cover;
+      object-position: center 25%;
     }
     .hero-content {
       position: relative;
@@ -1857,9 +1869,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
     .anniversary-modal-image {
       display: block;
-      width: 100%;
+      width: 90%;
       height: auto;
-      max-width: 100%;
+      max-width: 90%;
+      margin: 0 auto;
       max-height: calc(100vh - 100px);
       object-fit: contain;
       border-radius: 6px;
@@ -1942,10 +1955,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <body>
 
   <!-- Aviso informativo dos 30 anos da FACERJ -->
-  <div class="anniversary-modal" id="anniversary-modal" role="dialog" aria-modal="true" aria-label="30 anos da FACERJ Aikido">
+  <div class="anniversary-modal" id="anniversary-modal" role="dialog" aria-modal="true" aria-label="30 anos da FACERJ Aikido" hidden>
     <div class="anniversary-modal-card">
       <button type="button" class="anniversary-modal-close" id="anniversary-modal-close" aria-label="Fechar aviso dos 30 anos da FACERJ">Fechar</button>
-      <img class="anniversary-modal-image" src="img/30-anos-de-FACERJ-Aikido.webp" alt="30 anos da FACERJ Aikido">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="img/30-anos-de-FACERJ-Aikido-480.webp 480w, img/30-anos-de-FACERJ-Aikido-768.webp 768w, img/30-anos-de-FACERJ-Aikido-1440.webp 1440w"
+          sizes="90vw">
+        <img class="anniversary-modal-image" src="img/30-anos-de-FACERJ-Aikido-1440.webp" alt="30 anos da FACERJ Aikido">
+      </picture>
     </div>
   </div>
 
@@ -2000,7 +2019,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <main id="inicio">
     <!-- Primeira Dobra / Hero -->
     <section class="hero-wrap" aria-labelledby="hero-heading">
-      <div class="hero-bg-layer" aria-hidden="true"></div>
+      <div class="hero-bg-layer" aria-hidden="true">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="img/hero-aikido_facerj-480.webp 480w, img/hero-aikido_facerj-768.webp 768w, img/hero-aikido_facerj-1440.webp 1440w"
+            sizes="100vw">
+          <img src="img/hero-aikido_facerj-1440.webp" width="1440" height="620" fetchpriority="high" alt="">
+        </picture>
+      </div>
       <div class="hero-content">
         <div class="badge-tag">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2237,20 +2264,20 @@ Ter/Qui 17h &agrave;s 18h</span></p>
 
       <div class="cards-grid reviews-grid">
         <article class="review-card">
-          <img src="img/avalGoogle-Facerj_01.png" alt="Avaliação de aluno da FACERJ no Google">
+          <img src="img/avalGoogle-Facerj_01-800.webp" srcset="img/avalGoogle-Facerj_01-480.webp 480w, img/avalGoogle-Facerj_01-768.webp 768w, img/avalGoogle-Facerj_01-800.webp 800w" sizes="(max-width: 768px) 100vw, 33vw" width="800" height="600" loading="lazy" alt="Avaliação de aluno da FACERJ no Google">
         </article>
         <article class="review-card">
-          <img src="img/avalGoogle-Facerj_02.png" alt="Avaliação de aluno da FACERJ no Google">
+          <img src="img/avalGoogle-Facerj_02-800.webp" srcset="img/avalGoogle-Facerj_02-480.webp 480w, img/avalGoogle-Facerj_02-768.webp 768w, img/avalGoogle-Facerj_02-800.webp 800w" sizes="(max-width: 768px) 100vw, 33vw" width="800" height="600" loading="lazy" alt="Avaliação de aluno da FACERJ no Google">
         </article>
         <article class="review-card">
-          <img src="img/avalGoogle-Facerj_03.png" alt="Avaliação de aluno da FACERJ no Google">
+          <img src="img/avalGoogle-Facerj_03-800.webp" srcset="img/avalGoogle-Facerj_03-480.webp 480w, img/avalGoogle-Facerj_03-768.webp 768w, img/avalGoogle-Facerj_03-800.webp 800w" sizes="(max-width: 768px) 100vw, 33vw" width="800" height="600" loading="lazy" alt="Avaliação de aluno da FACERJ no Google">
         </article>
       </div>
     </section>
 
     <section class="shirt-promo" aria-labelledby="shirt-promo-title">
       <div class="shirt-promo-inner">
-        <img class="shirt-promo-image" src="img/CamisaFacerj-30anos.png" alt="Camisa comemorativa de 30 anos da FACERJ">
+        <img class="shirt-promo-image" src="img/CamisaFacerj-30anos-1440.webp" srcset="img/CamisaFacerj-30anos-480.webp 480w, img/CamisaFacerj-30anos-768.webp 768w, img/CamisaFacerj-30anos-1440.webp 1440w" sizes="(max-width: 768px) 100vw, 50vw" width="1920" height="1080" loading="lazy" alt="Camisa comemorativa de 30 anos da FACERJ">
         <div>
           <span class="shirt-promo-kicker">Edição comemorativa</span>
           <h2 class="shirt-promo-title" id="shirt-promo-title">Senseis, alunos e ex-alunos: garanta sua camisa de 30 anos</h2>
@@ -2509,17 +2536,17 @@ Ter/Qui 17h &agrave;s 18h</span></p>
     </div>
     <div class="album-track-viewport" aria-label="Prévia animada das fotos do álbum">
       <div class="album-track">
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-01.png" alt="Registro histórico da FACERJ Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-02.png" alt="Momento de treino de Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-17.png" alt="Registro histórico da FACERJ Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-03.png" alt="Encontro de praticantes de Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-04.png" alt="Prática de Aikido na FACERJ" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-05.png" alt="Memória da história do Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-01.png" alt="Registro histórico da FACERJ Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-02.png" alt="Momento de treino de Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-03.png" alt="Encontro de praticantes de Aikido" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-04.png" alt="Prática de Aikido na FACERJ" loading="lazy"></a>
-        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-05.png" alt="Memória da história do Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-01-1440.webp" srcset="album/AikidoFacerj-01-480.webp 480w, album/AikidoFacerj-01-768.webp 768w, album/AikidoFacerj-01-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Registro histórico da FACERJ Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-02-1440.webp" srcset="album/AikidoFacerj-02-480.webp 480w, album/AikidoFacerj-02-768.webp 768w, album/AikidoFacerj-02-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Momento de treino de Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-17-1440.webp" srcset="album/AikidoFacerj-17-480.webp 480w, album/AikidoFacerj-17-768.webp 768w, album/AikidoFacerj-17-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Registro histórico da FACERJ Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-03-1440.webp" srcset="album/AikidoFacerj-03-480.webp 480w, album/AikidoFacerj-03-768.webp 768w, album/AikidoFacerj-03-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Encontro de praticantes de Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-04-1440.webp" srcset="album/AikidoFacerj-04-480.webp 480w, album/AikidoFacerj-04-768.webp 768w, album/AikidoFacerj-04-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Prática de Aikido na FACERJ" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-05-1440.webp" srcset="album/AikidoFacerj-05-480.webp 480w, album/AikidoFacerj-05-768.webp 768w, album/AikidoFacerj-05-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Memória da história do Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-01-1440.webp" srcset="album/AikidoFacerj-01-480.webp 480w, album/AikidoFacerj-01-768.webp 768w, album/AikidoFacerj-01-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Registro histórico da FACERJ Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-02-1440.webp" srcset="album/AikidoFacerj-02-480.webp 480w, album/AikidoFacerj-02-768.webp 768w, album/AikidoFacerj-02-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Momento de treino de Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-03-1440.webp" srcset="album/AikidoFacerj-03-480.webp 480w, album/AikidoFacerj-03-768.webp 768w, album/AikidoFacerj-03-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Encontro de praticantes de Aikido" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-04-1440.webp" srcset="album/AikidoFacerj-04-480.webp 480w, album/AikidoFacerj-04-768.webp 768w, album/AikidoFacerj-04-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Prática de Aikido na FACERJ" loading="lazy"></a>
+        <a class="album-card" href="album.html"><img src="album/AikidoFacerj-05-1440.webp" srcset="album/AikidoFacerj-05-480.webp 480w, album/AikidoFacerj-05-768.webp 768w, album/AikidoFacerj-05-1440.webp 1440w" sizes="(max-width: 768px) 80vw, 320px" width="1920" height="1080" alt="Memória da história do Aikido" loading="lazy"></a>
       </div>
     </div>
   </section>
@@ -2562,7 +2589,7 @@ Ter/Qui 17h &agrave;s 18h</span></p>
       const modal = document.getElementById('anniversary-modal');
       const closeButton = document.getElementById('anniversary-modal-close');
 
-      if (!modal || !closeButton) return;
+      if (!modal || !closeButton || modal.hidden) return;
 
       const closeModal = function () {
         modal.hidden = true;
@@ -2634,8 +2661,7 @@ Ter/Qui 17h &agrave;s 18h</span></p>
 
           L.marker([lat, lng])
             .addTo(map)
-            .bindPopup(popupContent)
-            .openPopup();
+            .bindPopup(popupContent);
         }
       } catch (err) {
         console.warn('Erro ao inicializar o mapa:', err);
