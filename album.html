@@ -58,48 +58,67 @@
         <button class="photo-button" id="next" type="button" aria-label="Próxima foto">›</button>
       </div>
     </div>
-    <div class="photo-meta"><span id="photo-title">Memória FACERJ</span><span id="photo-count">1 / 19</span></div>
+    <div class="photo-meta"><span id="photo-title">Memória FACERJ</span><span id="photo-count">1 / 27</span></div>
     <div class="thumbs" id="thumbnails" aria-label="Selecionar foto"></div>
   </main>
   <script>
     (function () {
-      const totalPhotos = 19;
-      let current = 1;
+      const historicalPhotos = Array.from({ length: 19 }, (_, index) => {
+        const stem = 'album/AikidoFacerj-' + String(index + 1).padStart(2, '0');
+        return {
+          src: stem + '-1440.webp',
+          srcset: stem + '-480.webp 480w, ' + stem + '-768.webp 768w, ' + stem + '-1440.webp 1440w',
+          thumbnail: stem + '-480.webp',
+          title: 'Memória FACERJ · foto ' + (index + 1),
+          alt: 'Foto ' + (index + 1) + ' do álbum FACERJ Aikido'
+        };
+      });
+      const eventPhotos = ['02', '03', '04', '05', '06', '07', '08', '09'].map((number, index) => {
+        const src = 'album/facerj-aikido-30-anos-' + number + '.webp';
+        return {
+          src,
+          srcset: '',
+          thumbnail: src,
+          title: 'Celebração dos 30 anos · foto ' + (index + 1),
+          alt: 'Foto ' + (index + 1) + ' da celebração dos 30 anos da FACERJ'
+        };
+      });
+      const photos = [...historicalPhotos, ...eventPhotos];
+      let current = 0;
       const photo = document.getElementById('album-photo');
       const count = document.getElementById('photo-count');
       const thumbs = document.getElementById('thumbnails');
       const title = document.getElementById('photo-title');
-      const stem = (number) => 'album/AikidoFacerj-' + String(number).padStart(2, '0');
-      const path = (number) => stem(number) + '-1440.webp';
-      const responsivePath = (number) => stem(number) + '-480.webp 480w, ' + stem(number) + '-768.webp 768w, ' + stem(number) + '-1440.webp 1440w';
 
-      for (let number = 1; number <= totalPhotos; number += 1) {
+      photos.forEach((image, index) => {
         const button = document.createElement('button');
         button.className = 'thumb';
         button.type = 'button';
-        button.setAttribute('aria-label', 'Abrir foto ' + number);
-        button.innerHTML = '<img src="' + stem(number) + '-480.webp" width="480" height="270" alt="Miniatura da foto ' + number + '" loading="lazy">';
-        button.addEventListener('click', () => show(number));
+        button.setAttribute('aria-label', 'Abrir ' + image.title);
+        button.innerHTML = '<img src="' + image.thumbnail + '" width="480" height="270" alt="" loading="lazy">';
+        button.addEventListener('click', () => show(index));
         thumbs.appendChild(button);
-      }
+      });
 
-      function show(number) {
-        current = number;
-        photo.src = path(current);
-        photo.srcset = responsivePath(current);
-        photo.alt = 'Foto ' + current + ' do álbum FACERJ Aikido';
-        count.textContent = current + ' / ' + totalPhotos;
-        title.textContent = 'Memória FACERJ · foto ' + current;
-        thumbs.querySelectorAll('.thumb').forEach((button, index) => button.setAttribute('aria-current', String(index + 1 === current)));
+      function show(index) {
+        current = index;
+        const image = photos[current];
+        photo.src = image.src;
+        if (image.srcset) photo.srcset = image.srcset;
+        else photo.removeAttribute('srcset');
+        photo.alt = image.alt;
+        count.textContent = (current + 1) + ' / ' + photos.length;
+        title.textContent = image.title;
+        thumbs.querySelectorAll('.thumb').forEach((button, thumbIndex) => button.setAttribute('aria-current', String(thumbIndex === current)));
       }
-      function move(step) { show((current - 1 + step + totalPhotos) % totalPhotos + 1); }
+      function move(step) { show((current + step + photos.length) % photos.length); }
       document.getElementById('previous').addEventListener('click', () => move(-1));
       document.getElementById('next').addEventListener('click', () => move(1));
       document.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft') move(-1);
         if (event.key === 'ArrowRight') move(1);
       });
-      show(1);
+      show(0);
     }());
   </script>
 </body>
